@@ -40,7 +40,7 @@ const getComputerChoice = () => {
   }
 };
 
-const getWinner = (cChoice, pChoice) =>
+const getWinner = (cChoice, pChoice = DEFAULT_USER_CHOICE) =>
   cChoice === pChoice
     ? RESULT_DRAW
     : (cChoice === ROCK && pChoice === PAPER) ||
@@ -69,7 +69,10 @@ startGameBtn.addEventListener('click', () => {
   console.log('Game is Starting...');
   const playerChoice = getPlayerChoice();
   const computerChoice = getComputerChoice();
-  const winner = getWinner(computerChoice, playerChoice);
+  const winner = getWinner(
+    computerChoice,
+    (playerChoice = DEFAULT_USER_CHOICE)
+  );
 
   let message = `You picked ${playerChoice} and the computer picked ${computerChoice}, therefore you `;
 
