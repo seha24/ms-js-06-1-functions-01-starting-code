@@ -12,16 +12,9 @@ const RESULT_COMPUTER_WINS = 'COMPUTER WINS';
 let gameIsRunning = false;
 
 const getPlayerChoice = () => {
-  const selection = prompt(
-    `${ROCK}, ${PAPER} or ${SCISSORS}?`,
-    ''
-  ).toUpperCase();
+  const selection = prompt(`${ROCK}, ${PAPER} or ${SCISSORS}?`, '').toUpperCase();
 
-  if (
-    selection !== 'ROCK' &&
-    selection !== 'PAPER' &&
-    selection !== 'SCISSORS'
-  ) {
+  if (selection !== 'ROCK' && selection !== 'PAPER' && selection !== 'SCISSORS') {
     alert(`Invalid Choice! We chose ${DEFAULT_USER_CHOICE} for you!`);
     return DEFAULT_USER_CHOICE;
   }
@@ -43,9 +36,7 @@ const getComputerChoice = () => {
 const getWinner = (cChoice, pChoice = DEFAULT_USER_CHOICE) =>
   cChoice === pChoice
     ? RESULT_DRAW
-    : (cChoice === ROCK && pChoice === PAPER) ||
-      (cChoice === PAPER && pChoice === SCISSORS) ||
-      (cChoice === SCISSORS && pChoice === ROCK)
+    : (cChoice === ROCK && pChoice === PAPER) || (cChoice === PAPER && pChoice === SCISSORS) || (cChoice === SCISSORS && pChoice === ROCK)
     ? RESULT_PLAYER_WINS
     : RESULT_COMPUTER_WINS;
 
@@ -85,24 +76,38 @@ startGameBtn.addEventListener('click', () => {
   gameIsRunning = false;
 });
 
-const sumUp = (...number) => {
+const combine = (resultHandler, operation, ...number) => {
+  const validateNumber = (number) => {
+    return isNaN(number) ? 0 : number;
+  };
+
   let sum = 0;
-  for (const num of number) {
-    sum += num;
+
+  if (operation === 'ADD') {
+    for (const num of number) {
+      sum += validateNumber(num);
+    }
+  } else {
+    for (const num of number) {
+      sum -= validateNumber(num);
+    }
   }
-  return sum;
+  resultHandler(sum, '');
 };
 
-const substractUp = function () {
-  let sum = 0;
-  for (const num of arguments) {
-    sum -= num;
-  }
-  return sum;
+// const substractUp = function (resultHandler, ...numbers) {
+//   let sum = 0;
+//   for (const num of numbers) {
+//     sum -= num;
+//   }
+//   // return sum;
+//   resultHandler(sum);
+// };
+
+const showResult = (messageText, result) => {
+  alert(messageText + ' ' + result);
 };
 
-console.log(sumUp(1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 34, 56));
-console.log(sumUp(1, 2, 3, 4, 5, 6, 7, 8));
-
-console.log(substractUp(1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 34, 56));
-console.log(substractUp(1, 2, 3, 4, 5, 6, 7, 10));
+combine(showResult.bind(this, 'the result after adding all numbers is: '), 'ADD', 2, 'aazazd', 'az', 7, 8, 9, 12, 34, 56);
+combine(showResult.bind(this, 'the result after adding all numbers is: '), 'ADD', 1, 2, 3, 4, 5, 6, 7, 8);
+combine(showResult.bind(this, 'the result after subtracting all numbers is: '), 'SUBTRACT', 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 34, 56);
