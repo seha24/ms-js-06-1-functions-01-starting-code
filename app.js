@@ -1,23 +1,37 @@
 const startGameBtn = document.getElementById('start-game-btn');
 
-// function startGame() {
-//   console.log('Game is Starting...');
-// }
+const ROCK = 'ROCK';
+const PAPER = 'PAPER';
+const SCISSORS = 'SCISSORS';
+const DEFAULT_USER_CHOICE = 'ROCK';
 
-const start = function () {
-  console.log('Game is Starting...');
+let gameIsRunning = false;
+
+const getPlayerChoice = function () {
+  const selection = prompt(
+    `${ROCK}, ${PAPER} or ${SCISSORS}?`,
+    ''
+  ).toUpperCase();
+
+  if (
+    selection !== 'ROCK' &&
+    selection !== 'PAPER' &&
+    selection !== 'SCISSORS'
+  ) {
+    alert(`Invalid Choice! We chose ${DEFAULT_USER_CHOICE} for you!`);
+    return DEFAULT_USER_CHOICE;
+  }
+
+  return selection;
 };
 
-//startGame();
-// const person = {
-//   userName: 'John',
-//   greet: function greet() {
-//     console.log('Hello!');
-//   },
-// };
-//person.greet();
+startGameBtn.addEventListener('click', function () {
+  if (gameIsRunning) {
+    return;
+  }
 
-// console.log(typeof startGame);
-// console.dir(startGame);
-
-startGameBtn.addEventListener('click', start);
+  gameIsRunning = true;
+  console.log('Game is Starting...');
+  const playerSelection = getPlayerChoice();
+  console.log(playerSelection);
+});
