@@ -69,10 +69,7 @@ startGameBtn.addEventListener('click', () => {
   console.log('Game is Starting...');
   const playerChoice = getPlayerChoice();
   const computerChoice = getComputerChoice();
-  const winner = getWinner(
-    computerChoice,
-    (playerChoice = DEFAULT_USER_CHOICE)
-  );
+  const winner = getWinner(computerChoice, playerChoice);
 
   let message = `You picked ${playerChoice} and the computer picked ${computerChoice}, therefore you `;
 
@@ -87,3 +84,25 @@ startGameBtn.addEventListener('click', () => {
   alert(message);
   gameIsRunning = false;
 });
+
+const sumUp = (...number) => {
+  let sum = 0;
+  for (const num of number) {
+    sum += num;
+  }
+  return sum;
+};
+
+const substractUp = function () {
+  let sum = 0;
+  for (const num of arguments) {
+    sum -= num;
+  }
+  return sum;
+};
+
+console.log(sumUp(1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 34, 56));
+console.log(sumUp(1, 2, 3, 4, 5, 6, 7, 8));
+
+console.log(substractUp(1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 34, 56));
+console.log(substractUp(1, 2, 3, 4, 5, 6, 7, 10));
